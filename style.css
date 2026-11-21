@@ -1,0 +1,127 @@
+:root{
+  --bg:#f5f7fb;
+  --panel:#ffffff;
+  --surface:#f3f6fa;
+  --surface2:#e8eef6;
+  --text:#172033;
+  --muted:#667085;
+  --border:rgba(23,32,51,.14);
+  --accent:#1677ff;
+  --a:#1677ff;
+  --b:#f97316;
+  --danger:#d92d20;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--text)}
+body{overflow:hidden}
+#app{display:grid;grid-template-columns:400px minmax(0,1fr);height:100vh}
+#panel{overflow-y:auto;padding:22px;background:var(--panel);border-right:1px solid var(--border)}
+#map{width:100%;height:100vh;min-width:0}
+h1{margin:0;font-size:1.35rem}
+.sub{margin:6px 0 0;color:var(--muted);font-size:.84rem;line-height:1.5}
+.status{margin-top:14px;padding:10px 12px;border-radius:10px;background:rgba(22,119,255,.10);font-size:.84rem;line-height:1.5}
+.status.error{background:rgba(217,45,32,.10);color:#b42318}
+section{margin-top:22px}
+.section-title{margin-bottom:10px;padding-left:9px;border-left:4px solid var(--accent);font-weight:800}
+label{display:block;margin:10px 0 6px;color:var(--muted);font-size:.82rem}
+input[type="search"],select{
+  width:100%;padding:10px 11px;border:1px solid var(--border);border-radius:10px;
+  background:var(--surface);color:var(--text);font:inherit
+}
+button{
+  width:100%;margin-top:10px;padding:10px 11px;border:0;border-radius:10px;
+  background:var(--accent);color:white;font:inherit;font-weight:800;cursor:pointer
+}
+button.secondary{background:var(--surface2);color:var(--text)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.info-grid,.nav-grid,.play-grid{display:grid;gap:8px}
+.info-grid{grid-template-columns:1fr 1fr;margin-top:10px}
+.nav-grid{grid-template-columns:1fr 1fr}
+.play-grid{grid-template-columns:1fr 1fr 1fr}
+.info-grid>div{padding:9px;border:1px solid var(--border);border-radius:10px;background:var(--surface)}
+.info-grid small{display:block;color:var(--muted);margin-bottom:4px}
+.case-card{margin-top:10px;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+.case-no{font-size:.9rem;margin-bottom:8px}
+.participant-info{font-size:.88rem;line-height:1.65}
+.switch-row{display:flex;align-items:center;gap:8px;margin-top:12px;color:var(--text);cursor:pointer}
+.switch-row input{width:18px;height:18px}
+.researcher-box{margin-top:8px;padding:11px;border-radius:10px;border:1px dashed var(--border);background:#fff7ed;line-height:1.6}
+.researcher-box small{display:block;color:var(--muted)}
+.researcher-box b{display:block;margin:2px 0 5px}
+.hidden{display:none}
+.survey-note p{font-size:.88rem;line-height:1.65}
+.muted{color:var(--muted);font-size:.78rem!important}
+.map-legend{
+  background:white;padding:8px 10px;border-radius:8px;border:1px solid rgba(0,0,0,.12);
+  font-size:12px;line-height:1.6
+}
+.map-legend span{display:inline-flex;align-items:center;gap:5px;margin-right:10px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.dot.a{background:var(--a)} .dot.b{background:var(--b)}
+@media(max-width:900px){
+  body{overflow:auto}
+  #app{grid-template-columns:1fr;height:auto}
+  #map{height:60vh;min-height:430px}
+  .play-grid{grid-template-columns:1fr}
+}
+
+input[type="text"]{width:100%;padding:10px 11px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text);font:inherit}
+.vehicle-id-line{font-size:1.15rem;font-weight:700;margin-bottom:8px}
+.vehicle-id-line b{font-size:1.6rem;color:var(--accent);font-variant-numeric:tabular-nums}
+.answer-options{display:grid;gap:8px;margin:10px 0}
+.answer-options label{display:flex;align-items:center;gap:10px;padding:11px;border:1px solid var(--border);border-radius:10px;color:var(--text);cursor:pointer;font-size:.92rem;background:var(--surface);margin:0}
+.answer-options label:has(input:checked){border-color:var(--accent);background:rgba(22,119,255,.10)}
+.answer-options input{width:19px;height:19px;accent-color:var(--accent)}
+.answer-summary{color:var(--muted);font-size:.84rem;margin:12px 0}
+
+.preflight-section{margin-top:12px;padding:11px;border:1px solid var(--border);border-radius:10px;background:var(--surface)}
+.preflight-section summary{cursor:pointer;font-weight:700;font-size:.82rem}
+.preflight-log{white-space:pre-wrap;word-break:break-word;font:12px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;max-height:260px;overflow:auto;color:var(--text);background:#fff;padding:9px;border-radius:6px;border:1px solid var(--border)}
+
+/* 予備調査用の設問UI */
+.instruction-box{margin-top:14px;padding:12px;border:1px solid rgba(22,119,255,.24);border-radius:11px;background:rgba(22,119,255,.045);font-size:.84rem;line-height:1.7}
+.instruction-box p{margin:6px 0}
+.question{margin:17px 0 9px;font-size:.88rem;line-height:1.7;color:var(--text)}
+.required{display:inline-block;padding:1px 6px;font-size:.7rem;font-weight:700;border-radius:5px;background:#fff0ec;color:#ad341d}
+.optional{display:inline-block;padding:1px 6px;font-size:.7rem;border-radius:5px;background:var(--surface2);color:var(--muted)}
+#reason-select:disabled{opacity:.5}
+#save-next-btn{margin-top:8px}
+#export-btn{margin-top:8px}
+#participant-id{font-size:.9rem}
+input[readonly]{cursor:not-allowed;background:#edf1f7;color:#526173}
+.answer-options label:has(input:disabled){opacity:.52;cursor:not-allowed}
+
+/* 調査開始前の確認画面 */
+[hidden]{display:none!important}
+body.survey-intro{overflow:auto}
+body.survey-intro #app{display:none}
+.intro-screen{min-height:100vh;background:var(--bg);padding:30px 16px 52px;display:flex;justify-content:center;align-items:flex-start}
+.intro-container{width:min(730px,100%);padding:34px 34px 28px;border:1px solid var(--border);background:#fff;border-radius:18px;box-shadow:0 8px 32px rgba(23,32,51,.07)}
+.intro-eyebrow{font-size:.75rem;letter-spacing:.12em;font-weight:800;color:var(--accent);margin-bottom:13px}
+.intro-container h1{font-size:clamp(1.45rem,3vw,1.85rem);line-height:1.4;margin:0 0 16px}
+.intro-lead{font-size:.97rem;line-height:1.8;color:#334155;margin:0 0 21px}
+.intro-section{border-top:1px solid var(--border);padding:17px 0 14px}
+.intro-section h2{font-size:1.02rem;margin:0 0 9px;color:var(--text)}
+.intro-section p,.intro-section li{font-size:.90rem;line-height:1.8;color:#455468}
+.intro-section p{margin:5px 0 8px}
+.intro-section ol{margin:7px 0 5px;padding-left:1.5rem}
+.intro-section li{margin:6px 0}
+.intro-check{display:flex;align-items:flex-start;gap:10px;margin:18px 0 9px;padding:13px 14px;border:1px solid rgba(22,119,255,.35);background:rgba(22,119,255,.05);border-radius:10px;color:var(--text);font-weight:650;cursor:pointer;line-height:1.6}
+.intro-check input{width:20px;height:20px;flex:0 0 auto;accent-color:var(--accent);margin-top:2px}
+#intro-next{font-size:1rem;padding:14px;margin:6px 0 3px}
+.intro-footnote,.intro-resume{font-size:.82rem;color:var(--muted);line-height:1.6;margin:8px 0}
+.intro-resume:not(:empty){padding:9px;border-radius:8px;background:#eef6ff;color:#164e83}
+.save-status{font-size:.8rem;line-height:1.5;padding:9px 10px;background:#eef6ff;color:#165e93;border-radius:8px;margin:10px 0}
+.danger-zone{border-top:1px solid var(--border);margin-top:18px;padding-top:10px;font-size:.77rem;color:var(--muted)}
+.danger-zone summary{cursor:pointer;line-height:1.5}
+.danger-zone button{font-size:.81rem}
+#jump-missing-btn{margin-top:8px}
+@media(max-width:650px){.intro-screen{padding:0}.intro-container{border:0;border-radius:0;padding:25px 20px 40px;box-shadow:none}.intro-container h1{font-size:1.4rem}}
+
+/* Q2「その他」自由記述 */
+.reason-other-wrap{margin-top:12px;padding:12px;border:1px solid rgba(22,119,255,.22);border-radius:10px;background:#f7faff}
+.reason-other-wrap label{margin:0 0 8px;color:var(--text);font-size:.84rem;font-weight:700}
+.reason-other-wrap textarea{display:block;width:100%;min-height:90px;resize:vertical;padding:11px 12px;border:1px solid var(--border);border-radius:9px;background:#fff;color:var(--text);font:inherit;line-height:1.6}
+.reason-other-wrap textarea:focus{outline:2px solid rgba(22,119,255,.22);border-color:var(--accent)}
+.reason-other-wrap textarea:disabled{background:#edf1f7}
+.reason-other-wrap p{margin:8px 0 0}

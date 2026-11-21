@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>情報共有相手の適切度調査</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body class="survey-intro">
+  <section id="intro-screen" class="intro-screen" aria-labelledby="intro-heading">
+    <div class="intro-container">
+      <div class="intro-eyebrow">予備調査</div>
+      <h1 id="intro-heading">情報共有相手の適切さに関するアンケート</h1>
+      <p class="intro-lead">ご協力ありがとうございます．この調査では，運転中に道路状況を知る際，どのような車両が情報共有相手として適切かについて，皆さんの判断を伺います．</p>
+
+      <div class="intro-section">
+        <h2>調査の目的と概要</h2>
+        <p>卒業研究「経路重複度を用いた車両間リアルタイム情報共有のための動的マッチング手法の提案と評価」において，人が適切だと考える情報共有相手を整理するための予備調査です．地図上には，青色の自車Aとオレンジ色の候補車Bが表示されます．</p>
+        <p>候補車は<strong>22ケース</strong>あり，順序は回答者ごとにランダムです．車両番号が走行パターン名を表すことはありません．</p>
+      </div>
+      <div class="intro-section">
+        <h2>想定していただく状況</h2>
+        <p>あなたは自車Aのドライバーです．今後走る道路について，<strong>事故・落下物・渋滞の原因などの最新情報</strong>を先行する車から得たいと考えています．目的地の施設情報ではなく，道路上の情報を想定してください．</p>
+      </div>
+      <div class="intro-section">
+        <h2>お願いしたいこと</h2>
+        <ol>
+          <li>シミュレータ上で2台の予定経路と移動の様子を確認する．再生・一時停止・やり直しは自由です．</li>
+          <li>各車両について，<strong>Q1：情報共有相手としての適切度（5段階）</strong>と<strong>Q2：その判断の主な理由（選択式）</strong>を回答する．「その他」を選んだ場合は，理由を自由記述してください．</li>
+          <li>22ケースをすべて回答し，最後に<strong>CSVファイルをダウンロード</strong>して，調査担当者に送信してください．</li>
+        </ol>
+      </div>
+      <div class="intro-section intro-privacy">
+        <h2>回答の取扱い・注意事項</h2>
+        <p>氏名の入力やログインは不要です．回答には匿名のIDを使用します．回答と提示順は<strong>この端末のブラウザ内に自動保存</strong>され，同じブラウザで開き直すと続きから再開できます．ブラウザのデータ消去・プライベートモード・端末変更などでは復元できない場合があります．回答は自動送信されません．</p>
+        <p>協力は任意で，途中で中断できます．道路経路の取得に失敗した場合はご連絡ください．</p>
+      </div>
+      <label class="intro-check" for="intro-ack"><input type="checkbox" id="intro-ack"><span>上記の目的・回答方法・データの取扱いを確認しました．</span></label>
+      <p id="intro-resume" class="intro-resume" role="status" aria-live="polite"></p>
+      <button type="button" id="intro-next" disabled>次へ進む</button>
+      <p id="intro-status" class="intro-footnote" role="status" aria-live="polite">地図を準備しています…</p>
+    </div>
+  </section>
+  <div id="app">
+    <aside id="panel">
+      <header>
+        <h1>情報共有相手の適切度調査</h1>
+        <p class="sub">自車Aと候補車Bの関係を見て，シミュレーション開始時点での適切さを評価してください．</p>
+        <div id="status" class="status">Google Mapsを読み込んでいます…</div>
+      </header>
+
+      <section>
+        <div class="section-title">基準経路</div>
+        <label for="origin-input">出発地</label>
+        <input id="origin-input" type="search" placeholder="出発地を入力" value="東京学芸大学">
+        <label for="destination-input">目的地</label>
+        <input id="destination-input" type="search" placeholder="目的地を入力" value="東京都庁">
+        <button id="generate-btn" type="button">走行データを読み込む</button>
+        <p class="muted">全員同じ出発地・目的地を使用します．道路経路はGoogle Mapsから取得するため，調査担当者が事前に表示結果を確認します．</p>
+        <div class="info-grid">
+          <div><small>走行距離</small><b id="route-distance">—</b></div>
+          <div><small>所要時間</small><b id="route-duration">—</b></div>
+        </div>
+        <details id="researcher-diagnostics" class="preflight-section" hidden>
+          <summary>研究者用：調査前の経路診断</summary>
+          <p class="muted">22ケースの道路経路・時間条件を一括で確認します．Google Mapsへ追加の経路リクエストを送信します．本調査の前に実行してください．</p>
+          <button id="preflight-btn" class="secondary" type="button" disabled>22ケースを事前チェック</button>
+          <pre id="preflight-result" class="preflight-log">基準経路の生成後に診断できます．</pre>
+        </details>
+      </section>
+
+      <section>
+        <div class="section-title">ランダム提示（全22ケース）</div>
+        <label for="participant-id">回答者ID（匿名・自動発行）</label>
+        <input id="participant-id" type="text" maxlength="32" autocomplete="off" placeholder="匿名ID（氏名を入力しない）">
+
+        <label for="case-select">提示順（ランダムに並んだ選択肢）</label>
+        <select id="case-select" disabled></select>
+
+        <div class="case-card">
+          <div class="case-no"><b id="presentation-position">— / 22</b></div>
+          <div class="vehicle-id-line">候補車番号 <b id="case-no">—</b></div>
+          <div id="participant-time-info" class="participant-info">
+            基準経路生成後に表示されます．
+          </div>
+        </div>
+
+        <div class="nav-grid">
+          <button id="prev-btn" class="secondary" type="button" disabled>前のケース</button>
+          <button id="next-btn" class="secondary" type="button" disabled>次のケース</button>
+        </div>
+        <button id="reshuffle-btn" class="secondary" type="button" hidden>新しいランダム順を作成</button>
+        <p class="muted">車両番号はランダムな順序で提示されます．同じケースは何度でも再確認できます．車両番号と走行パターンの対応は表示しません．</p>
+      </section>
+
+      <section>
+        <div class="section-title">再生</div>
+        <div class="play-grid">
+          <button id="start-btn" type="button" disabled>再生</button>
+          <button id="pause-btn" class="secondary" type="button" disabled>一時停止</button>
+          <button id="reset-btn" class="secondary" type="button" disabled>先頭に戻す</button>
+        </div>
+        <label for="speed-select">再生速度（×10推奨）</label>
+        <select id="speed-select">
+          <option value="1">×1</option>
+          <option value="3">×3</option>
+          <option value="6">×6</option>
+          <option value="10" selected>×10</option>
+        </select>
+        <div class="info-grid">
+          <div><small>経過時間</small><b id="elapsed">0:00</b></div>
+          <div><small>自車A進捗</small><b id="a-progress">0.0%</b></div>
+        </div>
+      </section>
+
+      <section class="survey-note">
+        <div class="section-title">アンケート回答</div>
+        <p class="question"><b>Q1．候補車Bは，自車Aが道路状況に関する情報を得る相手としてどの程度適切ですか？</b> <span class="required">必須</span></p>
+        <div class="answer-options" role="radiogroup" aria-label="情報共有相手としての適切度（必須）">
+          <label><input type="radio" name="appropriateness" value="5"><span>5．非常に適切</span></label>
+          <label><input type="radio" name="appropriateness" value="4"><span>4．やや適切</span></label>
+          <label><input type="radio" name="appropriateness" value="3"><span>3．どちらともいえない</span></label>
+          <label><input type="radio" name="appropriateness" value="2"><span>2．あまり適切でない</span></label>
+          <label><input type="radio" name="appropriateness" value="1"><span>1．まったく適切でない</span></label>
+        </div>
+        <label for="reason-select" class="question"><b>Q2．Q1でその評価を選んだ主な理由は何ですか？</b> <span class="required">必須</span></label>
+        <select id="reason-select" disabled aria-required="true">
+          <option value="">選択してください</option>
+          <option value="shared_route_long">共通する道路区間が十分にある</option>
+          <option value="shared_route_short">共通する道路区間が短い</option>
+          <option value="time_close">情報の時間差が小さい</option>
+          <option value="time_far">情報の時間差が大きい</option>
+          <option value="different_direction">進行方向・道路が異なる</option>
+          <option value="no_relevant_route">情報が必要な道路を走行しない</option>
+          <option value="route_unclear">経路が不自然・判断が難しい</option>
+          <option value="other">その他（自由記述）</option>
+        </select>
+        <div id="reason-other-wrap" class="reason-other-wrap" hidden>
+          <label for="reason-other-text">具体的な理由を記入してください <span class="required">必須</span></label>
+          <textarea id="reason-other-text" rows="3" maxlength="300" placeholder="そのように判断した理由を記入してください．（300文字以内）" disabled></textarea>
+          <p class="muted">「その他」を選んだ場合は，ここに理由を記入すると回答完了になります．</p>
+        </div>
+        <div class="answer-summary">回答完了：<b id="answered-count">0 / 22</b> <span id="unanswered-note" class="muted"></span></div>
+        <button id="save-next-btn" type="button" class="secondary" disabled>次のケースへ</button>
+        <button id="export-btn" type="button" disabled>全22ケース回答後にCSVをダウンロード</button>
+        <div id="autosave-status" class="save-status" role="status" aria-live="polite">回答と提示順はこのブラウザに自動保存されます．</div>
+        <p id="export-hint" class="muted">22ケースすべてのQ1・Q2回答がそろうとCSVを出力できます．</p>
+        <button type="button" id="jump-missing-btn" class="secondary" disabled>次の未回答ケースに移動</button>
+        <p class="muted">Q1・Q2の回答がそろったらCSVをダウンロードし，調査担当者へ提出してください．計算上のScoreやMATCH判定は表示しません．</p>
+        <details class="danger-zone"><summary>回答を最初からやり直す</summary>
+          <p class="muted">このブラウザ内に保存した回答を消去します．CSVを提出済みでない場合，復元できなくなります．</p>
+          <button type="button" id="clear-progress-btn" class="secondary">保存データを消去して再開始</button>
+        </details>
+      </section>
+    </aside>
+
+    <main id="map"></main>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
