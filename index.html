@@ -115,13 +115,13 @@
 
       <section class="survey-note">
         <div class="section-title">アンケート回答</div>
-        <p class="question"><b>Q1．候補車Bは，自車Aが道路状況に関する情報を得る相手としてどの程度適切ですか？</b> <span class="required">必須</span></p>
+        <p class="question"><b>Q1．候補車Bは，自車Aが道路状況に関する情報を得る相手としてどの程度適切ですか？　+2を「非常に適切である」，-2を「全く適切でない」として５段階で評価してください．</b> <span class="required">必須</span></p>
         <div class="answer-options" role="radiogroup" aria-label="情報共有相手としての適切度（必須）">
-          <label><input type="radio" name="appropriateness" value="5"><span>5．非常に適切</span></label>
-          <label><input type="radio" name="appropriateness" value="4"><span>4．やや適切</span></label>
-          <label><input type="radio" name="appropriateness" value="3"><span>3．どちらともいえない</span></label>
-          <label><input type="radio" name="appropriateness" value="2"><span>2．あまり適切でない</span></label>
-          <label><input type="radio" name="appropriateness" value="1"><span>1．まったく適切でない</span></label>
+          <label><input type="radio" name="appropriateness" value="5"><span>+2</span></label>
+          <label><input type="radio" name="appropriateness" value="4"><span>+1</span></label>
+          <label><input type="radio" name="appropriateness" value="3"><span>0</span></label>
+          <label><input type="radio" name="appropriateness" value="2"><span>-1</span></label>
+          <label><input type="radio" name="appropriateness" value="1"><span>-2</span></label>
         </div>
         <label for="reason-select" class="question"><b>Q2．Q1でその評価を選んだ主な理由は何ですか？</b> <span class="required">必須</span></label>
         <select id="reason-select" disabled aria-required="true">
@@ -131,7 +131,7 @@
           <option value="time_close">情報の時間差が小さい</option>
           <option value="time_far">情報の時間差が大きい</option>
           <option value="different_direction">進行方向・道路が異なる</option>
-          <option value="no_relevant_route">情報が必要な道路を走行しない</option>
+          <option value="no_relevant_route">情報が必要な道路を走行していない</option>
           <option value="route_unclear">経路が不自然・判断が難しい</option>
           <option value="other">その他（自由記述）</option>
         </select>
